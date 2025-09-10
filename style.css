@@ -1,0 +1,224 @@
+body {
+  font-family: 'Segoe Script', cursive, Arial, sans-serif;
+  background: linear-gradient(120deg, #fff7fb 0%, #ffd6e0 100%);
+  color: #e75480;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Slide container styles */
+#slides-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffadd2, #ffe2e7);
+  padding: 2rem 1rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  max-width: 400px;
+  animation: fadein 0.7s;
+}
+.active-slide {
+  display: block;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+.btn {
+  font-size: 1.6rem;
+  padding: 0.8em 2em;
+  border-radius: 2em;
+  border: none;
+  margin: 1rem 0;
+  background: #ff6391;
+  color: #fff;
+  box-shadow: 0 6px 20px #e754809c;
+  font-weight: 700;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-no {
+  background: #fff;
+  color: #e75480;
+  border: 2px solid #e75480;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+  transform: scale(1.07);
+}
+
+h1, h2 {
+  font-size: 2.3rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Birthday Page */
+#main-page {
+  background: #fff0f9da;
+  margin: 2.5em auto;
+  max-width: 970px;
+  border-radius: 26px;
+  box-shadow: 0 0 60px #e7548040;
+  padding: 2em 1em 4em 1em;
+  position: relative;
+}
+
+.birthday-banner {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #e760adcc;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 22px #ffb4e7c0;
+}
+
+header h1 {
+  color: #d1206e;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.birthday-message {
+  font-size: 1.18rem;
+  color: #c1196add;
+  margin-top: 0.9em;
+  margin-bottom: 2em;
+  font-weight: 600;
+  line-height: 1.52;
+  text-align: center;
+}
+
+.gallery-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6em;
+  justify-content: center;
+}
+
+.gallery-block {
+  background: #fde6ee;
+  border: 5px solid #e6457a;
+  box-shadow: 0 0 15px #e6548099;
+  border-radius: 16px;
+  padding: 1.1em 1.2em;
+  min-width: 210px;
+  max-width: 330px;
+  flex: 1 1 250px;
+  margin-bottom: 1.8em;
+}
+
+.gallery-block h3 {
+  text-align: center;
+  color: #d8115a;
+  margin-bottom: 1em;
+}
+
+.gallery-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+
+.gallery-images img {
+  width: 100%;
+  border-radius: 11px;
+  border: 3px solid white;
+  box-shadow: 0 5px 20px #e6548011;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.35s, filter 0.32s;
+}
+
+.gallery-images img:hover,
+.gallery-images img:focus {
+  transform: scale(1.13);
+  filter: brightness(1.18);
+  box-shadow: 0 10px 30px #e7548088;
+}
+
+footer {
+  margin-top: 2em;
+  text-align: center;
+  font-size: 1.18rem;
+  color: #bb1f71;
+  line-height: 1.6;
+  padding-bottom: 0.5em;
+}
+
+@keyframes fadein { from {opacity:0;} to {opacity:1;} }
+
+/* Balloons */
+.balloon-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 11;
+}
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 46px; height: 76px;
+  background: radial-gradient(circle at 40% 50%, #ff85af 55%, #e74084 90%);
+  border-radius: 35px 35px 40px 40px / 50px 50px 80px 80px;
+  box-shadow: 0 0 18px #ff7aad91;
+  animation: floatUp linear forwards;
+}
+@keyframes floatUp { to { transform: translateY(-120vh); opacity: 0; } }
+
+/* Sparkle effect */
+.effect-sparkle {
+  position: absolute;
+  inset:0;
+  pointer-events: none;
+  z-index: 10;
+}
+.sparkle {
+  position: absolute;
+  width: 20px; height: 20px;
+  background: radial-gradient(circle, #ffe3fa 60%, #fff0 100%);
+  opacity: 0.8;
+  border-radius: 50%;
+  animation: sparkleFade 1.4s linear forwards;
+}
+@keyframes sparkleFade { 0%{opacity:0.8;} 80%{opacity:1;} 100%{opacity:0;} }
+
+.animated-hearts {
+  position: fixed;
+  top:0; left:0; width:100vw; height:100vh;
+  z-index:9; pointer-events:none;
+}
+.heart {
+  position: absolute;
+  width: 33px;
+  height: 33px;
+  background: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2764.png') no-repeat center center/contain;
+  opacity: 0.85;
+  animation: floatHeart 5.2s linear forwards;
+}
+@keyframes floatHeart { to { transform: translateY(-110vh) scale(1.1) rotate(34deg); opacity: 0.1; } }
+
+/* Responsive */
+@media (max-width: 900px) {
+  #main-page { margin: 1.2em 0.5em; }
+  .gallery-flex { flex-direction: column; align-items: center; }
+}
+@media (max-width: 600px) {
+  .gallery-block { max-width: 97vw; }
+  h1, .birthday-banner { font-size: 1.3rem; }
+  .gallery-images { grid-template-columns: 1fr; gap: 9px; }
+}
